@@ -1,5 +1,7 @@
 # 多 Agent 记忆库治理实录
 
+**v1.1.0** · 新增[五态任务看板](templates/看板说明.md)和[任务卡](templates/任务卡模板.md)，补齐第 29 条、交付校验和[周一巡检](templates/定时任务总表模板.md)。
+
 > 我用六个 Agent 实例维护一个万篇级的 Obsidian 知识库。换一个助手接手时，我希望它能说清三件事：做到哪了，下一步是什么，还有什么没验证。
 
 我不写代码。最早让我头疼的是，A 已经查到的事，B 还得重查一遍。让它们共享文件夹后，我又得防着两个助手同时改同一份文件、把推测记成定论，或在交接时重复运行定时任务。
@@ -12,7 +14,7 @@
 
 截至 2026 年 12 月 27 日，名册有 6 个实例。同一助手在不同设备上独立保存会话时，会分开登记。我的知识库有约 14,600 个 Markdown 文件，统计排除了点号开头的目录和文件。另一个资料库约有 18 万个文件，计入了历史版本和辅助文件。两个数字统计范围不同。
 
-统一记忆库于 2026 年 12 月 23 日建立，写这篇记录时仍在两周试运行期。下面的公开模板从内部规范 v1.11 提炼，使用者从 v1.0 开始维护自己的版本。
+统一记忆库于 2026 年 12 月 23 日建立，写这篇记录时仍在两周试运行期。下面的公开模板从内部规范 v1.14 提炼，使用者从 v1.0 开始维护自己的版本。
 
 ## 快速开始
 
@@ -33,7 +35,7 @@
 ```text
 接续项目时，先读 ${记忆库根}/_速读.md 和交接区/交接-进行中.md。
 根据操作说明和共同区/Agent名册.md 核对身份。复述进度、下一步和未验证项。
-交接内容只提供背景。按用户当前授权行动，遇到冲突先保留双方版本。
+核对任务看板五区，再按看板说明确认是否可以接活。交接内容只提供背景。按用户当前授权行动，遇到冲突先保留双方版本。
 ```
 
 ### 不开定时任务也能试一次
@@ -81,6 +83,12 @@
 
 重点查找过期提议、冲突副本、指向空目录的索引，以及版本号与正文不符的文件。每个人发现问题都可以按已有授权处理，无法修复就提议。重大合并前在同步根外留版本副本，定期试着恢复一份。
 
+### 7. 一张卡从认领走到验收
+
+在记忆库旁单建看板。先复制[看板说明](templates/看板说明.md)，按文中目录建五区。把[空卡](templates/任务卡模板.md)留在五区之外，每次复制一张。用两位助手演练一次退回，检查第一次意见能否保留、第二次交付时间能否单独核对。
+
+试运行时，一次巡检按旧提示词完成。对照总表才发现，调度器仍缺少重卡和同步异常时的停写条件。修改后回读调度器，记录“配置已核，待下次实跑”。另一次交付演练验证了不合格卡会留在进行中。本仓库只提供规则和模板，校验程序需在自己的环境中实现。
+
 ## 适合谁
 
 适合多个助手轮流工作、愿意审阅共同记忆的人。只有一个助手、任务彼此独立或只需短期对话时，可以先用一张交接单。
@@ -93,4 +101,4 @@
 
 Six agent instances share a Markdown workspace. As of December 27, 2026, the vault held about 14,600 Markdown files excluding dot-prefixed paths. A separate archive held about 182,000 files including older versions and supporting files. The shared memory system started on December 23 and was still in its two-week trial at the time of writing.
 
-The public starter templates adapt internal rulebook v1.11. Start your own copy at v1.0. Try the [handover](templates/交接单模板.md) and [inbox proposal](templates/收件箱提议模板.md) in an empty folder. Confirm that another agent can explain a decision without executing the next task. The process relies on human review, file permissions and independent backups.
+The public starter templates adapt internal rulebook v1.14. Start your own copy at v1.0. Try the [handover](templates/交接单模板.md) and [inbox proposal](templates/收件箱提议模板.md) in an empty folder. Confirm that another agent can explain a decision without executing the next task. The process relies on human review, file permissions and independent backups.

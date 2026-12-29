@@ -1,6 +1,6 @@
 # 多 Agent 记忆库治理实录
 
-**v1.1.0** · 新增[五态任务看板](templates/看板说明.md)和[任务卡](templates/任务卡模板.md)，补齐第 29 条、交付校验和[周一巡检](templates/定时任务总表模板.md)。
+**v1.2.0** · 让定时任务只改获准的单元格。用[三张任务卡](examples/三张卡改一张表.md)演练分工、退回和复验。已在用旧版的读者可看[升级说明](docs/过程记录.md)。
 
 > 我用六个 Agent 实例维护一个万篇级的 Obsidian 知识库。换一个助手接手时，我希望它能说清三件事：做到哪了，下一步是什么，还有什么没验证。
 
@@ -14,7 +14,7 @@
 
 截至 2026 年 12 月 27 日，名册有 6 个实例。同一助手在不同设备上独立保存会话时，会分开登记。我的知识库有约 14,600 个 Markdown 文件，统计排除了点号开头的目录和文件。另一个资料库约有 18 万个文件，计入了历史版本和辅助文件。两个数字统计范围不同。
 
-统一记忆库于 2026 年 12 月 23 日建立，写这篇记录时仍在两周试运行期。下面的公开模板从内部规范 v1.14 提炼，使用者从 v1.0 开始维护自己的版本。
+统一记忆库于 2026 年 12 月 23 日建立，写这篇记录时仍在两周试运行期。公开模板从内部操作说明 v1.15 和看板说明 v1.3 提炼。仓库版本与个人规则版本分开管理，新建库可从 v1.0 起步。
 
 ## 快速开始
 
@@ -52,7 +52,7 @@
 
 ### 1. 一份共同记录，每个实例有自己的工作区
 
-共同区保存已确认的偏好、决策和项目进度。助手平时只读，按规则自助登记和维护自己的任务行是例外。独立区放各自的习惯和月志。同一偏好在不同任务里含义不同时，写清 `when` 适用场景。
+共同区保存已确认的偏好、决策和项目进度。助手平时只读，按规则自助登记、更新技能索引和维护获准的任务字段是例外。独立区放各自的习惯和月志。同一偏好在不同任务里含义不同时，写清 `when` 适用场景。
 
 能打开文件并不意味着可以随意读取。敏感资料应放在共享范围外，靠存储权限隔离。密钥、私人会话原文和凭据不得写入公开仓库。
 
@@ -75,6 +75,8 @@
 
 [总表](templates/定时任务总表模板.md)只登记正在运行的任务，附完整提示词或可读取的相对路径。交接前双方核对最近成功时段。接手方先验证依赖，双方约好切换时间，再停旧任务、启新任务，并核对首跑和总表。手工维护的表也会过时，核查运行状态时要看实际调度和日志。
 
+接手时我会把“谁能调整任务”和“谁能填运行结果”分开写。比如一次夜间回写只许填指定任务的最后一列。遇到同名任务或排程差异就留下证据，交给维护者核对。可以先用[四行虚构数据](examples/只改一格.md)试试。
+
 ### 5. 技能先验收，再进索引
 
 曾经有助手写好索引行，接手者却打不开正文。现在先按技能建目录，回读正文并核对所有路径变量，最后才填[索引](templates/技能索引模板.md)。安装包、账号凭据和本机绝对路径留在共享范围外。
@@ -85,7 +87,9 @@
 
 ### 7. 一张卡从认领走到验收
 
-在记忆库旁单建看板。先复制[看板说明](templates/看板说明.md)，按文中目录建五区。把[空卡](templates/任务卡模板.md)留在五区之外，每次复制一张。用两位助手演练一次退回，检查第一次意见能否保留、第二次交付时间能否单独核对。
+在记忆库旁单建看板。先复制[看板说明](templates/看板说明.md)，按文中目录建五区。把[空卡](templates/任务卡模板.md)留在五区之外，每次复制一张。认领前先确认这个助手能接触目标、执行操作并核实结果。只能读表的助手可以做摸底，改表另派。
+
+用[三张卡改一张表](examples/三张卡改一张表.md)练习。复验时让验收人找到第一次退回的问题、修订后的证据和这次通过的理由。通过后由验收人归档，报告结论、依据和去向。
 
 试运行时，一次巡检按旧提示词完成。对照总表才发现，调度器仍缺少重卡和同步异常时的停写条件。修改后回读调度器，记录“配置已核，待下次实跑”。另一次交付演练验证了不合格卡会留在进行中。本仓库只提供规则和模板，校验程序需在自己的环境中实现。
 
@@ -101,4 +105,6 @@
 
 Six agent instances share a Markdown workspace. As of December 27, 2026, the vault held about 14,600 Markdown files excluding dot-prefixed paths. A separate archive held about 182,000 files including older versions and supporting files. The shared memory system started on December 23 and was still in its two-week trial at the time of writing.
 
-The public starter templates adapt internal rulebook v1.14. Start your own copy at v1.0. Try the [handover](templates/交接单模板.md) and [inbox proposal](templates/收件箱提议模板.md) in an empty folder. Confirm that another agent can explain a decision without executing the next task. The process relies on human review, file permissions and independent backups.
+The templates adapt rulebook v1.15 and board guide v1.3. Start your own copy at v1.0. Try the [handover](templates/交接单模板.md) and [inbox proposal](templates/收件箱提议模板.md) in an empty folder. Confirm that another agent can explain a decision without executing the next task.
+
+Two fictional exercises cover [updating a single authorized cell](examples/只改一格.md) and [splitting work across three cards](examples/三张卡改一张表.md). Check access before claiming work. Keep every review round and have an independent reviewer verify corrections and archive the result. These procedures rely on human review, file permissions and independent backups.
